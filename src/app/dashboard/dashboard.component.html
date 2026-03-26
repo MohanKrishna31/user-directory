@@ -1,0 +1,118 @@
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <span class="header-icon">👥</span>
+      <div>
+        <h1>User Directory</h1>
+        <p>Browse and search all registered users</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Toolbar: Filter + Sort -->
+    <div class="toolbar">
+
+      <!-- Filter Section -->
+      <div class="toolbar-section">
+        <div class="section-label">🔍 Filter</div>
+
+        <div class="search-wrapper">
+          <input
+            type="text"
+            placeholder="Search by name or email…"
+            [(ngModel)]="search"
+          />
+          <button *ngIf="search" class="clear-btn" (click)="search = ''">×</button>
+        </div>
+
+        <p class="hint">
+          <ng-container *ngIf="search; else noSearch">
+            {{ filteredUsers.length }} result{{ filteredUsers.length !== 1 ? 's' : '' }} found
+          </ng-container>
+          <ng-template #noSearch>Type to filter users by name or email</ng-template>
+        </p>
+      </div>
+
+      <!-- Sort Section -->
+      <div class="toolbar-section">
+        <div class="section-label">⚙️ Sort</div>
+
+        <div class="sort-controls">
+          <!-- Field selector -->
+          <div class="sort-toggle">
+            <button [class.active]="sortField === 'name'" (click)="setSortField('name')">Name</button>
+            <button [class.active]="sortField === 'company'" (click)="setSortField('company')">Company</button>
+          </div>
+
+          <!-- Direction toggle -->
+          <button class="direction-btn" (click)="toggleDirection()">
+            {{ sortDirection === 'asc' ? '↑ A–Z' : '↓ Z–A' }}
+          </button>
+        </div>
+
+        <p class="hint">
+          Sorting by <strong>{{ sortField === 'name' ? 'Name' : 'Company' }}</strong>
+          ({{ sortDirection === 'asc' ? 'A → Z' : 'Z → A' }})
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Error message -->
+    <div *ngIf="isError" class="error">
+      Failed to load users. Please check your connection and try again.
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Company</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- Loading skeleton rows -->
+          <tr *ngFor="let row of skeletonRows" [hidden]="!isLoading">
+            <td><span class="skeleton" style="width: 140px"></span></td>
+            <td><span class="skeleton" style="width: 180px"></span></td>
+            <td><span class="skeleton" style="width: 120px"></span></td>
+            <td><span class="skeleton" style="width: 110px"></span></td>
+          </tr>
+
+          <!-- Empty state -->
+          <tr *ngIf="!isLoading && filteredUsers.length === 0 && !isError" class="empty">
+            <td colspan="4">No users found matching your search.</td>
+          </tr>
+
+          <!-- User rows — clicking navigates to the detail page -->
+          <tr
+            *ngFor="let user of filteredUsers"
+            [hidden]="isLoading"
+            [routerLink]="['/users', user.id]"
+          >
+            <td class="user-name">{{ user.name }}</td>
+            <td class="user-email">{{ user.email }}</td>
+            <td class="user-phone">{{ user.phone }}</td>
+            <td><span class="badge">{{ user.company.name }}</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer count -->
+    <p *ngIf="!isLoading" class="footer">
+      Showing {{ filteredUsers.length }} of {{ users.length }} users
+    </p>
+
+  </main>
+</div>

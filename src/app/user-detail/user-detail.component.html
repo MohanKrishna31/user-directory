@@ -1,0 +1,129 @@
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="back-btn" routerLink="/">← Back</a>
+      <div class="divider"></div>
+      <div>
+        <div *ngIf="isLoading"><span class="skeleton" style="width: 160px; height: 18px; display: inline-block"></span></div>
+        <div *ngIf="!isLoading" class="header-title">{{ user?.name }}</div>
+        <div class="header-sub">User Profile</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" style="max-width: 800px">
+
+    <!-- Error -->
+    <div *ngIf="isError" class="error">
+      Failed to load user details. Please go back and try again.
+    </div>
+
+    <!-- Profile card -->
+    <div *ngIf="!isLoading && user" class="profile-card">
+
+      <!-- Avatar + name -->
+      <div class="profile-header">
+        <div class="avatar">{{ getInitials(user.name) }}</div>
+        <div>
+          <div class="profile-name">{{ user.name }}</div>
+          <div class="profile-username">@{{ user.username }}</div>
+          <span class="badge profile-badge">{{ user.company.name }}</span>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="profile-body">
+
+        <div class="section-title">Contact Information</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-icon">✉️</div>
+            <div>
+              <div class="detail-label">Email</div>
+              <div class="detail-value">{{ user.email }}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">📞</div>
+            <div>
+              <div class="detail-label">Phone</div>
+              <div class="detail-value">{{ user.phone }}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🌐</div>
+            <div>
+              <div class="detail-label">Website</div>
+              <div class="detail-value">{{ user.website }}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">👤</div>
+            <div>
+              <div class="detail-label">Username</div>
+              <div class="detail-value">@{{ user.username }}</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="section-title">Address</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-icon">📍</div>
+            <div>
+              <div class="detail-label">Street</div>
+              <div class="detail-value">{{ user.address.street }}, {{ user.address.suite }}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🏙️</div>
+            <div>
+              <div class="detail-label">City</div>
+              <div class="detail-value">{{ user.address.city }}, {{ user.address.zipcode }}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🗺️</div>
+            <div>
+              <div class="detail-label">Coordinates</div>
+              <div class="detail-value">{{ user.address.geo.lat }}, {{ user.address.geo.lng }}</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="section-title">Company</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-icon">🏢</div>
+            <div>
+              <div class="detail-label">Name</div>
+              <div class="detail-value">{{ user.company.name }}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">💬</div>
+            <div>
+              <div class="detail-label">Catchphrase</div>
+              <div class="detail-value">{{ user.company.catchPhrase }}</div>
+            </div>
+          </div>
+          <div class="detail-item span-2">
+            <div class="detail-icon">💼</div>
+            <div>
+              <div class="detail-label">Business</div>
+              <div class="detail-value">{{ user.company.bs }}</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
